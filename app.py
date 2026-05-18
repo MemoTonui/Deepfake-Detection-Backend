@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from flask import Flask
 from flask_cors import CORS
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
@@ -9,12 +13,17 @@ import firebase
 import os
 from flask import Flask, send_from_directory
 
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # ← add this
+
+
 def create_app():
     app = Flask(__name__, static_folder="static")
 
 
     CORS(app,
-     resources={r"/api/*": {"origins": ["http://localhost:5173"]}},
+     resources={r"/api/*": {"origins": ["https://deepfake-detection-4ujfpaxo3-tonuis-projects.vercel.app"]}},
      supports_credentials=True,
      allow_headers=["Content-Type", "Authorization"],
      methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
