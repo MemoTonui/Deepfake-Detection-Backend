@@ -2,7 +2,6 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from flask import Flask
 from flask_cors import CORS
 from werkzeug.middleware.dispatcher import DispatcherMiddleware
 from prometheus_client import make_wsgi_app
@@ -11,7 +10,7 @@ from auth.routes import auth_bp
 from detection.routes import detect_bp
 import firebase
 import os
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, request
 
 import sys
 import os
@@ -23,13 +22,18 @@ def create_app():
 
 
     CORS(app,
-     resources={r"/api/*": {"origins": ["https://deepfake-detection-4ujfpaxo3-tonuis-projects.vercel.app"]}},
+     resources={r"/api/*": {"origins":"*"}},
      supports_credentials=True,
      allow_headers=["Content-Type", "Authorization"],
      methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
      expose_headers=["Content-Type"])
 
 
+    @app.before_request
+    def handle_options():
+        if request.method == "OPTIONS":
+             return "", 204
+        
     # Create required directories
     os.makedirs(os.path.join('static', 'heatmaps'), exist_ok=True)
     
